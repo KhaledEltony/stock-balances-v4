@@ -157,6 +157,58 @@ main{padding:12px 16px 0}
 .empty{text-align:center;color:var(--txt2);font-size:13px;padding:34px 20px;line-height:1.8}
 .more{width:100%;margin-top:10px;padding:11px;border-radius:var(--r-md);border:1px dashed var(--line2);background:transparent;color:var(--txt2);font-size:13px;font-weight:700;cursor:pointer}
 
+/* ============ تحديد متعدد ============ */
+.item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.item .r1 .code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .chk{
+  width:22px;height:22px;border-radius:7px;border:1.6px solid var(--line2);background:var(--card2);
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent;cursor:pointer;flex:none;
+  padding:0;line-height:1;transition:all .14s ease
+}
+.item .chk.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.item.sel{border-color:var(--blue);background:var(--blue-t)}
+.selwrap{
+  position:fixed;inset-inline:0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));z-index:45;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(16,24,40,.16);
+  padding:9px 14px calc(9px + 0px);display:none
+}
+.selwrap.show{display:block}
+.selwrap .in{max-width:430px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.selwrap .cnt{font-size:12px;font-weight:800;white-space:nowrap;color:var(--txt2)}
+.selwrap .cnt b{color:var(--blue);font-size:15px;display:inline-block;min-width:14px;text-align:center}
+.selwrap .btn{padding:9px 12px;font-size:12.5px;border-radius:11px;white-space:nowrap}
+.selwrap .btn.primary{flex:1;min-width:0}
+.selwrap .btn.xs{font-size:11.5px;padding:9px 10px;flex:none;color:var(--txt2)}
+.sel-fb{max-width:430px;margin:9px auto 0;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px}
+.sel-fb .rfh{font-size:11.5px;color:var(--txt2);line-height:1.6;margin-bottom:6px}
+.sel-fb textarea{
+  width:100%;height:150px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);
+  font-family:var(--mono);font-size:11.5px;padding:8px;direction:ltr;text-align:left;resize:vertical
+}
+body.has-sel{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 96px)}
+
+/* ============ طباعة بالفئة ============ */
+.catlist{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.catrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card2);cursor:pointer}
+.catrow.off{opacity:.45}
+.catrow .chk{width:20px;height:20px;border-radius:6px;border:1.6px solid var(--line2);background:var(--card);display:grid;place-items:center;font-size:12px;font-weight:900;color:transparent;flex:none}
+.catrow .chk.on{background:var(--green);border-color:var(--green);color:#fff}
+.catrow .c1{flex:1;min-width:0}
+.catrow .cc{font-family:var(--mono);font-size:12px;font-weight:700;direction:ltr;text-align:right}
+.catrow .cn{font-size:11px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.catrow .cq{font-family:var(--mono);font-size:11px;color:var(--txt2);direction:ltr;flex:none}
+.catstat{display:flex;gap:8px;margin-top:10px}
+.catstat .box{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center}
+.catstat .box .v{font-size:17px;font-weight:800;direction:ltr;line-height:1.1}
+.catstat .box .k{font-size:10px;color:var(--txt2);margin-top:2px}
+.catprog{font-size:11.5px;color:var(--txt2);margin-top:8px;min-height:16px;line-height:1.6}
+
+/* ============ سجل التغييرات ============ */
+.logv{font-size:12px;font-weight:800;color:var(--blue);direction:ltr;text-align:right;margin-top:6px}
+.log ul{margin:6px 0 0;padding-inline-start:16px}
+.log li{font-size:11.5px;color:var(--txt2);line-height:1.8;margin-bottom:2px}
+.logsub{font-size:11.5px;color:var(--txt2);line-height:1.8;margin-top:4px}
+
 /* ============ segmented + buttons ============ */
 .seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
 .seg button{
@@ -267,19 +319,22 @@ footer.appfoot{text-align:center;font-size:10.5px;color:var(--txt3);padding:16px
 @media print{
   @page{size:A4 portrait;margin:8mm}
   html,body{background:#fff!important;color:#000!important;padding:0!important}
-  .appbar,.tabbar,footer.appfoot,.view,.toast,.sheet-wrap,.banner{display:none!important}
+  .appbar,.tabbar,footer.appfoot,.view,.toast,.sheet-wrap,.banner,.selwrap{display:none!important}
   .shell{min-height:0!important}
   body{min-height:0!important;padding-bottom:0!important}
   .print-sheet{display:block!important}
   .print-sheet .lbl{
-    border:1.2px solid #000;border-radius:6px;padding:7mm 6mm;margin:0 0 4mm;
+    border:1.2px solid #000;border-radius:6px;padding:5mm 6mm;margin:0 0 3.5mm;
     page-break-inside:avoid;break-inside:avoid;color:#000;background:#fff
   }
   .print-sheet .lbl .lcode{font-size:22pt}
   .print-sheet .lbl .lname{font-size:10.5pt}
   .print-sheet .lbl .lname .en{font-size:8.5pt;color:#000}
   .print-sheet .lbl .lmeta{font-size:8pt;color:#000}
-  .print-sheet .qrp{width:26mm;height:26mm}
+  .print-sheet .qrp{width:14mm;height:14mm}
+  .print-sheet .qrp svg{width:100%;height:100%}
+  .print-sheet .ppage{page-break-after:always;break-after:page}
+  .print-sheet .ppage:last-child{page-break-after:auto;break-after:auto}
 }
 </style>
 </head>
@@ -355,56 +410,108 @@ footer.appfoot{text-align:center;font-size:10.5px;color:var(--txt3);padding:16px
 
     <!-- ================= 3) الليبلات ================= -->
     <section class="view" id="view-labels">
+      <div class="seg" id="lbSrcSeg">
+        <button data-src="one" class="on">صنف واحد</button>
+        <button data-src="cat">طباعة بالفئة</button>
+      </div>
       <div class="seg" id="lbModeSeg">
         <button data-mode="bin" class="on">BIN CARD</button>
         <button data-mode="simple">مبسّط</button>
       </div>
-      <div class="card">
-        <div class="grid2">
-          <div class="field">
-            <label for="lbCode">الكود</label>
-            <input id="lbCode" value="FG10011" dir="ltr" autocomplete="off">
+
+      <div id="lbOneWrap">
+        <div class="card">
+          <div class="grid2">
+            <div class="field">
+              <label for="lbCode">الكود</label>
+              <input id="lbCode" value="FG10011" dir="ltr" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="lbWh">المخزن</label>
+              <input id="lbWh" value="FG1" dir="ltr" autocomplete="off">
+            </div>
           </div>
           <div class="field">
-            <label for="lbWh">المخزن</label>
-            <input id="lbWh" value="FG1" dir="ltr" autocomplete="off">
-          </div>
-        </div>
-        <div class="field">
-          <label for="lbName">اسم الصنف (عربي)</label>
-          <input id="lbName" value="سمايلي تمر بنكهة الشوكولاتة">
-        </div>
-        <div class="field">
-          <label for="lbNameEn">اسم الصنف (إنجليزي)</label>
-          <input id="lbNameEn" value="Smiley Tamr Chocolate" dir="ltr">
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="lbBatch">الدفعة</label>
-            <input id="lbBatch" value="B-2612" dir="ltr">
+            <label for="lbName">اسم الصنف (عربي)</label>
+            <input id="lbName" value="سمايلي تمر بنكهة الشوكولاتة">
           </div>
           <div class="field">
-            <label for="lbExp">الصلاحية</label>
-            <input id="lbExp" value="2027-06" dir="ltr">
+            <label for="lbNameEn">اسم الصنف (إنجليزي)</label>
+            <input id="lbNameEn" value="Smiley Tamr Chocolate" dir="ltr">
           </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="lbBatch">الدفعة</label>
+              <input id="lbBatch" value="B-2612" dir="ltr">
+            </div>
+            <div class="field">
+              <label for="lbExp">الصلاحية</label>
+              <input id="lbExp" value="2027-06" dir="ltr">
+            </div>
+          </div>
+          <div class="field">
+            <label for="lbCopies">عدد الليبلات في الورقة</label>
+            <select id="lbCopies">
+              <option value="4">4 ليبلات</option>
+              <option value="5" selected>5 ليبلات</option>
+              <option value="3">3 ليبلات</option>
+              <option value="1">ليبل واحد</option>
+            </select>
+          </div>
+          <button class="btn primary wide" id="lbPrint">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+            طباعة
+          </button>
         </div>
-        <div class="field">
-          <label for="lbCopies">عدد الليبلات في الورقة</label>
-          <select id="lbCopies">
-            <option value="4">4 ليبلات</option>
-            <option value="5" selected>5 ليبلات</option>
-            <option value="3">3 ليبلات</option>
-            <option value="1">ليبل واحد</option>
-          </select>
+        <div class="card">
+          <h3>معاينة فورية <span class="sub" id="lbInfo">QR + CODE128</span></h3>
+          <div class="lb-preview" id="lbPreview"></div>
         </div>
-        <button class="btn primary wide" id="lbPrint">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/></svg>
-          طباعة
-        </button>
       </div>
-      <div class="card">
-        <h3>معاينة فورية <span class="sub" id="lbInfo">QR + CODE128</span></h3>
-        <div class="lb-preview" id="lbPreview"></div>
+
+      <div id="lbCatWrap" class="hidden">
+        <div class="card">
+          <h3>طباعة ليبلات فئة كاملة <span class="sub" id="lbCatMode">BIN CARD</span></h3>
+          <div class="grid2">
+            <div class="field">
+              <label for="lbCat">المخزن / الفئة</label>
+              <select id="lbCat"></select>
+            </div>
+            <div class="field">
+              <label for="lbCatPer">ليبلات في الصفحة</label>
+              <select id="lbCatPer">
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+              </select>
+            </div>
+          </div>
+          <div class="catstat">
+            <div class="box"><div class="v" id="catCount">0</div><div class="k">صنف للطباعة</div></div>
+            <div class="box"><div class="v" id="catPages">0</div><div class="k">صفحة متوقعة</div></div>
+            <div class="box"><div class="v" id="catTotal">0</div><div class="k">إجمالي الفئة</div></div>
+          </div>
+          <div class="banner warn" id="catWarn" style="margin:10px 0 0"></div>
+          <div class="catprog" id="catProg"></div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" id="catAll" style="flex:1;font-size:12.5px;padding:10px">تحديد الكل</button>
+            <button class="btn" id="catNone" style="flex:1;font-size:12.5px;padding:10px">استبعاد الكل</button>
+          </div>
+          <button class="btn primary wide" id="catPrint" style="margin-top:8px">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+            طباعة الفئة
+          </button>
+          <p style="font-size:11px;color:var(--txt2);line-height:1.75;margin:9px 0 0">
+            ليبل واحد لكل صنف. الدفعة والصلاحية فاضيين (—) لأنهم بيتحددوا وقت التعبئة. استبعد أي صنف قبل الطباعة من القائمة تحت.
+          </p>
+        </div>
+        <div class="card">
+          <h3>أصناف الفئة <span class="sub" id="catListSub">—</span></h3>
+          <div class="catlist" id="catList"></div>
+        </div>
+        <div class="card">
+          <h3>نموذج الليبل <span class="sub" id="catSampleInfo">—</span></h3>
+          <div class="lb-preview" id="catSample"></div>
+        </div>
       </div>
     </section>
 
@@ -450,6 +557,20 @@ footer.appfoot{text-align:center;font-size:10.5px;color:var(--txt3);padding:16px
         <h3 style="margin-top:14px">سجل الأخطاء</h3>
         <div id="dgErrors" style="font-size:11.5px;color:var(--txt2);line-height:1.7">لا أخطاء</div>
       </div>
+      <div class="card log">
+        <h3>سجل التغييرات <span class="sub">v4.1.0</span></h3>
+        <div class="logv">v4.1.0 · 30/12/2026</div>
+        <ul>
+          <li>تحديد أكتر من صنف في «الأرصدة» و«حد الطلب» — بعلامة صح على البطاقة أو ضغطة مطوّلة.</li>
+          <li>التحديد بيفضل محفوظ وانت بتغيّر البحث أو الفلتر أو التبويب، وبيظهر عدّاد «مختار (n)».</li>
+          <li>زر «نسخ للواتساب (n)» بنفس صيغة التطبيق القديم: الكود، الوصف، QTY = الرقم، وخط فاصل.</li>
+          <li>لو المتصفح رفض النسخ التلقائي، النص بيظهر في مربع جاهز للتحديد والنسخ.</li>
+          <li>زر «إلغاء التحديد» ورسالة تأكيد بعد النسخ.</li>
+          <li>في «الليبلات»: «طباعة بالفئة» — كل أصناف مخزن واحد في مرة واحدة، بمعاينة عدد الأصناف والصفحات، واستبعاد أصناف قبل الطباعة، وبنفس وضعي BIN CARD والمبسّط.</li>
+        </ul>
+        <div class="logv">v4.0.0 · 30/12/2026</div>
+        <div class="logsub">الإصدار الأول من التطبيق الجديد: الأرصدة · حد الطلب · الليبلات · العمل أوفلاين.</div>
+      </div>
       <div class="card">
         <h3>حول التطبيق</h3>
         <div class="kv"><span class="k">الإصدار</span><span class="v" id="abBuild">v4.0.0</span></div>
@@ -462,6 +583,18 @@ footer.appfoot{text-align:center;font-size:10.5px;color:var(--txt3);padding:16px
   </main>
 
   <footer class="appfoot">Design by Khaled Eltony</footer>
+</div>
+
+<div class="selwrap" id="selWrap">
+  <div class="in">
+    <span class="cnt">مختار (<b id="selCount">0</b>)</span>
+    <button class="btn primary" id="selCopy">نسخ للواتساب (0)</button>
+    <button class="btn xs" id="selClear">إلغاء التحديد</button>
+  </div>
+  <div class="sel-fb hidden" id="selFb">
+    <div class="rfh">المتصفح مش سامح بالنسخ التلقائي — النص جاهز تحت، اضغط عليه مطوّل واختار «تحديد الكل» ثم «نسخ».</div>
+    <textarea id="selText" readonly wrap="off" dir="ltr"></textarea>
+  </div>
 </div>
 
 <nav class="tabbar">
@@ -505,11 +638,13 @@ footer.appfoot{text-align:center;font-size:10.5px;color:var(--txt3);padding:16px
 const SID='1DakoYnuRcVSnRPEasc9yTi92UnxTWF3j97eXKWO20Rc';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&headers=1';
 const DICT_URL='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent('القاموس');
-const VERSION='4.0.0';
+const VERSION='4.1.0';
 const BUILD='2026-12-30';
 const CACHE_KEY='sbv4_data_'+VERSION;
 const DICT_KEY='sbv4_dict_'+VERSION;
 const PREFS_KEY='sbv4_prefs_'+VERSION;
+/* مفاتيح الإصدار السابق — عشان الكاش والأفضليات ميضيعوش بعد التحديث */
+const LEGACY_CACHE='sbv4_data_4.0.0', LEGACY_DICT='sbv4_dict_4.0.0', LEGACY_PREFS='sbv4_prefs_4.0.0';
 const FETCH_TIMEOUT=12000;
 
 /* أوصاف عربية جاهزة (نفس desc-ar.json بتاع القديم) */
@@ -945,6 +1080,7 @@ const $=id=>document.getElementById(id);
 const state={
   items:[], whNames:[], sheetStamp:'', wh:'', q:'', urg:'all', showFG:false,
   dataMode:'loading', lastFetch:0, errors:[], dictWords:0, visible:60, tab:'stock', labelMode:'bin',
+  lbSrc:'one', catWh:'', catExcl:new Set(), sel:new Set(),
   prefs:{dark:false,compact:false,diag:false}
 };
 
@@ -968,11 +1104,11 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }cat
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ logError('تعذر الحفظ المحلي: '+e.message); return false; } }
 function saveCache(){ lsSet(CACHE_KEY,{items:state.items,whNames:state.whNames,stamp:state.sheetStamp,at:Date.now()}); }
 function readCache(){
-  const o=lsGet(CACHE_KEY);
+  const o=lsGet(CACHE_KEY)||lsGet(LEGACY_CACHE);
   return (o&&Array.isArray(o.items)&&o.items.length)?o:null;
 }
 function loadPrefs(){
-  const p=lsGet(PREFS_KEY);
+  const p=lsGet(PREFS_KEY)||lsGet(LEGACY_PREFS);
   if(p&&typeof p==='object') state.prefs=Object.assign(state.prefs,p);
   const m=location.search.match(/[?&]theme=(dark|light)/);
   if(m) state.prefs.dark=(m[1]==='dark');
@@ -1047,7 +1183,7 @@ async function loadData(){
 }
 
 async function loadDict(){
-  const cached=lsGet(DICT_KEY);
+  const cached=lsGet(DICT_KEY)||lsGet(LEGACY_DICT);
   if(cached&&Array.isArray(cached.rows)&&cached.rows.length){
     buildDict(cached.rows);
   } else buildDict(AUTO_DICT);
@@ -1150,8 +1286,10 @@ function barWidth(it){
 function itemCard(it){
   const st=statusOf(it);
   const whs=Object.keys(it.wh||{}).filter(k=>it.wh[k]>0);
-  return '<div class="item" data-code="'+esc(it.code)+'">'
-    +'<div class="r1"><span class="code">'+esc(it.code)+'</span>'+(st==='none'?'':'<span class="badge '+st+'">'+statusLabel(st)+'</span>')+'</div>'
+  const sel=state.sel.has(it.code);
+  return '<div class="item'+(sel?' sel':'')+'" data-code="'+esc(it.code)+'">'
+    +'<div class="r1"><span class="code">'+esc(it.code)+'</span>'+(st==='none'?'':'<span class="badge '+st+'">'+statusLabel(st)+'</span>')
+    +'<button class="chk'+(sel?' on':'')+'" data-chk="1" aria-pressed="'+(sel?'true':'false')+'" aria-label="تحديد '+esc(it.code)+'">✓</button></div>'
     +(it.descAr?'<div class="desc-ar">'+esc(it.descAr)+'</div>':'')
     +(it.desc?'<div class="desc-en">'+esc(it.desc)+'</div>':'')
     +'<div class="r2"><div class="qty">'+fmtNum(it.total)+(it.uom?'<small>'+esc(it.uom)+'</small>':'')+'</div>'
@@ -1200,8 +1338,10 @@ function renderReorder(){
   }
   box.innerHTML=list.map(it=>{
     const st=statusOf(it);
-    return '<div class="item" data-code="'+esc(it.code)+'">'
-      +'<div class="r1"><span class="code">'+esc(it.code)+'</span><span class="badge '+st+'">'+(st==='crit'?'عجز '+fmtNum(shortfall(it)):'نقص '+fmtNum(shortfall(it)))+'</span></div>'
+    const sel=state.sel.has(it.code);
+    return '<div class="item'+(sel?' sel':'')+'" data-code="'+esc(it.code)+'">'
+      +'<div class="r1"><span class="code">'+esc(it.code)+'</span><span class="badge '+st+'">'+(st==='crit'?'عجز '+fmtNum(shortfall(it)):'نقص '+fmtNum(shortfall(it)))+'</span>'
+      +'<button class="chk'+(sel?' on':'')+'" data-chk="1" aria-pressed="'+(sel?'true':'false')+'" aria-label="تحديد '+esc(it.code)+'">✓</button></div>'
       +(it.descAr?'<div class="desc-ar">'+esc(it.descAr)+'</div>':'')
       +'<div class="r2"><div class="qty">'+fmtNum(it.total)+(it.uom?'<small>'+esc(it.uom)+'</small>':'')+'</div>'
       +'<div class="meta">حد الطلب <b>'+fmtNum(it.rop)+'</b></div></div>'
@@ -1232,6 +1372,231 @@ async function copyOrder(){
   }
 }
 
+/* ================= تحديد متعدد + نسخ للواتساب (نفس صيغة التطبيق القديم) ================= */
+const SEL_KEY='sbv4_sel_v4';
+function selLoad(){
+  try{ const a=JSON.parse(localStorage.getItem(SEL_KEY)||'[]'); if(Array.isArray(a)) a.forEach(c=>state.sel.add(String(c))); }catch(e){}
+}
+function selSave(){ try{ localStorage.setItem(SEL_KEY,JSON.stringify([...state.sel])); }catch(e){ logError('تعذر حفظ التحديد: '+e.message); } }
+function selItems(){ return state.items.filter(it=>state.sel.has(it.code)); }
+function selPaintCard(card){
+  const on=state.sel.has(card.dataset.code);
+  card.classList.toggle('sel',on);
+  const b=card.querySelector('.chk');
+  if(b){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }
+}
+function selToggle(code){
+  if(!code) return;
+  if(state.sel.has(code)) state.sel.delete(code); else state.sel.add(code);
+  selSave();
+  document.querySelectorAll('.item').forEach(card=>{ if(card.dataset.code===code) selPaintCard(card); });
+  selBar();
+}
+function selBar(){
+  const n=state.sel.size;
+  const w=$('selWrap');
+  if(!w) return;
+  w.classList.toggle('show',n>0);
+  document.body.classList.toggle('has-sel',n>0);
+  $('selCount').textContent=fmtNum(n);
+  $('selCopy').textContent='نسخ للواتساب ('+fmtNum(n)+')';
+  if(!n) $('selFb').classList.add('hidden');
+}
+function selClear(){
+  state.sel.clear(); selSave();
+  document.querySelectorAll('.item').forEach(selPaintCard);
+  selBar(); toast('تم إلغاء التحديد');
+}
+function qtyText(v){
+  const n=Math.round((Number(v)||0)*10)/10;
+  const isInt=Math.abs(n-Math.round(n))<1e-9;
+  return 'QTY = '+(isInt?Math.round(n).toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}));
+}
+function itemLine(it){ return it.code+'\n'+(it.desc||'')+'\n'+qtyText(it.total)+'\n'+'\u2500'.repeat(10); }
+function selPlainText(){ return selItems().map(itemLine).join('\n'); }
+async function copySel(){
+  const items=selItems();
+  if(!items.length){ toast('علّم على الأصناف الأول'); return; }
+  const txt=items.map(itemLine).join('\n');
+  let ok=false;
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); ok=true; } }catch(e){ ok=false; }
+  if(!ok){
+    try{
+      const ta=$('selText'); ta.value=txt; $('selFb').classList.remove('hidden');
+      ta.focus(); ta.select(); ok=document.execCommand('copy');
+    }catch(e2){ ok=false; }
+  }
+  if(ok){
+    toast('تم نسخ '+fmtNum(items.length)+' صنف — الصقهم في جروب الواتساب');
+    const btn=$('selCopy'); btn.textContent='✓ تم النسخ';
+    clearTimeout(copySel._t);
+    copySel._t=setTimeout(()=>{ btn.textContent='نسخ للواتساب ('+fmtNum(state.sel.size)+')'; },2200);
+  }else{
+    const ta=$('selText'); ta.value=txt; $('selFb').classList.remove('hidden');
+    ta.focus(); ta.select();
+    toast('المتصفح مش بيدعم النسخ التلقائي — النص تحت، حدده وانسخه');
+  }
+}
+/* ضغطة مطوّلة على البطاقة = تحديد */
+let lpTimer=null, lpCode='', lpAt=0, lpX=0, lpY=0;
+function lpDown(e,code){
+  if(e.target.closest('.chk')) return;
+  lpCode=code; lpX=e.clientX; lpY=e.clientY;
+  clearTimeout(lpTimer);
+  lpTimer=setTimeout(()=>{
+    lpAt=Date.now(); selToggle(lpCode);
+    try{ if(navigator.vibrate) navigator.vibrate(14); }catch(_){}
+  },550);
+}
+function lpUp(){ clearTimeout(lpTimer); lpTimer=null; }
+function lpMove(e){ if(lpTimer&&(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)) lpUp(); }
+function wireList(id){
+  const box=$(id);
+  if(!box) return;
+  box.addEventListener('click',e=>{
+    const card=e.target.closest('.item'); if(!card) return;
+    if(Date.now()-lpAt<800) return;
+    if(e.target.closest('.chk')){ selToggle(card.dataset.code); return; }
+    openSheet(card.dataset.code);
+  });
+  box.addEventListener('pointerdown',e=>{ const card=e.target.closest('.item'); if(card) lpDown(e,card.dataset.code); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>box.addEventListener(ev,lpUp,{passive:true}));
+  box.addEventListener('pointermove',lpMove,{passive:true});
+  box.addEventListener('contextmenu',e=>{ if(e.target.closest('.item')) e.preventDefault(); });
+}
+
+/* ================= طباعة بالفئة ================= */
+function catWarehouses(){
+  const names=(state.whNames&&state.whNames.length?state.whNames:DEMO_WH).slice();
+  const order=['RM1','RM2','PKG','FG1','FG2','RMRT'];
+  return names.sort((a,b)=>{
+    const ia=order.indexOf(a),ib=order.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);
+  });
+}
+function catItems(){ return state.catWh?state.items.filter(it=>it.wh&&it.wh[state.catWh]>0):[]; }
+function catIncluded(){ return catItems().filter(it=>!state.catExcl.has(it.code)); }
+function catPerPage(){ const v=parseInt($('lbCatPer').value,10); return (v===4||v===5)?v:5; }
+function catLabelData(it){
+  const nm=it.descAr||it.desc||'';
+  /* سطر الاسم الإنجليزي يظهر بس لو الوصف في الشيت إنجليزي ومختلف عن العربي */
+  const en=(it.desc&&it.desc!==nm&&/[A-Za-z]/.test(it.desc))?it.desc:'';
+  return {code:it.code,name:nm,nameEn:en,wh:state.catWh,batch:'',exp:''};
+}
+function renderCatSelect(){
+  const whs=catWarehouses();
+  if(!whs.length) state.catWh='';
+  else if(!state.catWh||whs.indexOf(state.catWh)<0) state.catWh=whs[0];
+  $('lbCat').innerHTML=whs.length
+    ? whs.map(w=>'<option value="'+esc(w)+'"'+(w===state.catWh?' selected':'')+'>'+esc(w)+'</option>').join('')
+    : '<option value="">—</option>';
+}
+function catStats(){
+  const all=catItems(), inc=catIncluded(), per=catPerPage();
+  const pages=inc.length?Math.ceil(inc.length/per):0;
+  $('catCount').textContent=fmtNum(inc.length);
+  $('catPages').textContent=fmtNum(pages);
+  $('catTotal').textContent=fmtNum(all.length);
+  $('lbCatMode').textContent=state.labelMode==='bin'?'BIN CARD':'مبسّط';
+  $('catListSub').textContent=all.length?(fmtNum(all.length)+' صنف · '+state.catWh):'—';
+  const warn=$('catWarn');
+  if(inc.length>100){
+    warn.className='banner warn show';
+    warn.textContent='فئة كبيرة: '+fmtNum(inc.length)+' صنف = '+fmtNum(pages)+' صفحة. الطباعة بتتجهز على دفعات (الشاشة مش هتعلّق) وممكن تاخد وقت — استبعد أصناف لو مش محتاجها.';
+  }else if(inc.length>40){
+    warn.className='banner warn show';
+    warn.textContent=fmtNum(inc.length)+' صنف = '+fmtNum(pages)+' صفحة. راجع القائمة واستبعد اللي مش محتاجه قبل الطباعة.';
+  }else{
+    warn.className='banner'; warn.textContent='';
+  }
+  $('catPrint').disabled=!inc.length;
+  const first=inc[0];
+  $('catSampleInfo').textContent=first?('نموذج '+first.code):'مفيش أصناف';
+  $('catSample').innerHTML=first
+    ? labelHtml(catLabelData(first),state.labelMode)
+    : '<div style="font-size:12px;color:#5f6b7a;padding:6px">مفيش أصناف في الفئة دي.</div>';
+}
+let catToken=0;
+function renderCatList(all){
+  const box=$('catList');
+  const tok=++catToken;
+  box.innerHTML='';
+  if(!all.length){ box.innerHTML='<div class="empty" style="padding:20px 10px">مفيش أصناف في الفئة دي.</div>'; $('catProg').textContent=''; return; }
+  let i=0;
+  const CH=40;
+  const step=()=>{
+    if(tok!==catToken) return;
+    const frag=document.createDocumentFragment();
+    const end=Math.min(i+CH,all.length);
+    for(;i<end;i++){
+      const it=all[i];
+      const off=state.catExcl.has(it.code);
+      const row=document.createElement('div');
+      row.className='catrow'+(off?' off':'');
+      row.dataset.code=it.code;
+      row.innerHTML='<span class="chk'+(off?'':' on')+'">✓</span>'
+        +'<div class="c1"><div class="cc">'+esc(it.code)+'</div><div class="cn">'+esc(it.descAr||it.desc||'')+'</div></div>'
+        +'<div class="cq">'+fmtNum(it.wh[state.catWh])+'</div>';
+      frag.appendChild(row);
+    }
+    box.appendChild(frag);
+    if(i<all.length){ $('catProg').textContent='بتتجهز… '+i+' / '+all.length; setTimeout(step,0); }
+    else $('catProg').textContent='';
+  };
+  step();
+}
+function renderCat(){
+  if(state.lbSrc!=='cat') return;
+  renderCatSelect();
+  catStats();
+  renderCatList(catItems());
+}
+function toggleCatRow(code){
+  if(state.catExcl.has(code)) state.catExcl.delete(code); else state.catExcl.add(code);
+  const off=state.catExcl.has(code);
+  document.querySelectorAll('.catrow').forEach(r=>{
+    if(r.dataset.code!==code) return;
+    r.classList.toggle('off',off);
+    const b=r.querySelector('.chk'); if(b) b.classList.toggle('on',!off);
+  });
+  catStats();
+}
+async function catPrintAll(){
+  const list=catIncluded();
+  if(!list.length){ toast('مفيش أصناف محددة للطباعة'); return; }
+  const per=catPerPage();
+  const pages=Math.ceil(list.length/per);
+  if(list.length>100){
+    let go=confirm('هتطبع '+fmtNum(list.length)+' ليبل في '+fmtNum(pages)+' صفحة.\nالتجهيز بيتم على دفعات وممكن ياخد وقت — تكمل؟');
+    if(!go) return;
+  }
+  const btn=$('catPrint'), prog=$('catProg'), sheet=$('printSheet');
+  btn.disabled=true;
+  const label='جاري تجهيز الليبلات… ';
+  try{
+    const parts=[];
+    const CH=8;
+    for(let i=0;i<list.length;i+=CH){
+      const chunk=list.slice(i,i+CH);
+      chunk.forEach(it=>parts.push(labelHtml(catLabelData(it),state.labelMode)));
+      prog.textContent=label+Math.min(i+CH,list.length)+' / '+list.length;
+      await new Promise(r=>setTimeout(r,0));
+    }
+    let html='';
+    for(let k=0;k<parts.length;k+=per){
+      html+='<div class="ppage">'+parts.slice(k,k+per).join('')+'</div>';
+    }
+    sheet.innerHTML=html;
+    prog.textContent='جاهز — '+fmtNum(list.length)+' ليبل في '+fmtNum(pages)+' صفحة';
+    window.print();
+  }catch(e){
+    logError('طباعة الفئة فشلت: '+e.message);
+    toast('تعذر تجهيز الطباعة — جرّب فئة أصغر');
+  }finally{
+    btn.disabled=!catIncluded().length;
+  }
+}
+
 /* ================= عرض: الليبلات ================= */
 function labelData(){
   return {
@@ -1258,6 +1623,19 @@ function renderLabel(){
   const d=labelData();
   $('lbPreview').innerHTML=labelHtml(d,state.labelMode);
   $('lbInfo').textContent=(state.labelMode==='bin'?'BIN CARD':'مبسّط')+' · QR + CODE128';
+}
+function setLabelSrc(src){
+  state.lbSrc=(src==='cat')?'cat':'one';
+  $('lbOneWrap').classList.toggle('hidden',state.lbSrc!=='one');
+  $('lbCatWrap').classList.toggle('hidden',state.lbSrc!=='cat');
+  document.querySelectorAll('#lbSrcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.src===state.lbSrc));
+  if(state.lbSrc==='cat') renderCat(); else renderLabel();
+}
+function renderLabels(){
+  document.querySelectorAll('#lbSrcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.src===state.lbSrc));
+  $('lbOneWrap').classList.toggle('hidden',state.lbSrc!=='one');
+  $('lbCatWrap').classList.toggle('hidden',state.lbSrc!=='cat');
+  if(state.lbSrc==='cat') renderCat(); else renderLabel();
 }
 function printLabels(){
   const d=labelData();
@@ -1353,9 +1731,11 @@ function go(tab){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));
   if(tab==='reorder') renderReorder();
-  if(tab==='labels') renderLabel();
+  if(tab==='labels') renderLabels();
   if(tab==='system') renderSystem();
   if(tab==='stock') renderStock();
+  if(tab!=='stock'&&tab!=='reorder') $('selFb').classList.add('hidden');
+  selBar();
   try{ history.replaceState(null,'','#'+tab); }catch(e){}
   window.scrollTo(0,0);
 }
@@ -1369,13 +1749,16 @@ function applyTheme(){
   document.body.classList.toggle('compact',!!state.prefs.compact);
 }
 function renderAll(){
-  renderChips(); renderStock(); renderReorder(); renderLabel(); renderSystem();
+  renderChips(); renderStock(); renderReorder(); renderLabels(); renderSystem(); selBar();
   $('brandSub').textContent=state.items.length
     ? fmtNum(state.items.length)+' صنف · '+(state.dataMode==='live'?'شيت جوجل':'بيانات محفوظة')
     : 'جاري التحميل…';
 }
 function toast(msg){
   const t=$('toast');
+  const sw=$('selWrap');
+  const extra=(sw&&sw.classList.contains('show'))?Math.round(sw.getBoundingClientRect().height):0;
+  t.style.bottom='calc(var(--tab-h) + env(safe-area-inset-bottom) + '+(14+extra)+'px)';
   t.textContent=msg; t.classList.add('show');
   clearTimeout(toast._t);
   toast._t=setTimeout(()=>t.classList.remove('show'),2600);
@@ -1396,12 +1779,19 @@ function wire(){
     state.wh=b.dataset.wh||''; state.visible=60; renderChips(); renderStock();
   });
   $('stockMore').addEventListener('click',()=>{ state.visible+=60; renderStock(); });
-  $('stockList').addEventListener('click',e=>{
-    const c=e.target.closest('.item'); if(c) openSheet(c.dataset.code);
+  wireList('stockList'); wireList('reorderList');
+  $('selCopy').addEventListener('click',copySel);
+  $('selClear').addEventListener('click',selClear);
+  $('lbSrcSeg').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    setLabelSrc(b.dataset.src);
   });
-  $('reorderList').addEventListener('click',e=>{
-    const c=e.target.closest('.item'); if(c) openSheet(c.dataset.code);
-  });
+  $('lbCat').addEventListener('change',e=>{ state.catWh=e.target.value; state.catExcl=new Set(); $('catProg').textContent=''; renderCat(); });
+  $('lbCatPer').addEventListener('change',renderCat);
+  $('catAll').addEventListener('click',()=>{ state.catExcl.clear(); renderCat(); });
+  $('catNone').addEventListener('click',()=>{ catItems().forEach(it=>state.catExcl.add(it.code)); renderCat(); });
+  $('catList').addEventListener('click',e=>{ const r=e.target.closest('.catrow'); if(r) toggleCatRow(r.dataset.code); });
+  $('catPrint').addEventListener('click',catPrintAll);
   $('urgSeg').addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
     state.urg=b.dataset.urg;
@@ -1419,7 +1809,7 @@ function wire(){
     const b=e.target.closest('button'); if(!b) return;
     state.labelMode=b.dataset.mode;
     document.querySelectorAll('#lbModeSeg button').forEach(x=>x.classList.toggle('on',x===b));
-    renderLabel();
+    if(state.lbSrc==='cat') renderCat(); else renderLabel();
   });
   ['lbCode','lbName','lbNameEn','lbWh','lbBatch','lbExp'].forEach(id=>$(id).addEventListener('input',renderLabel));
   $('lbPrint').addEventListener('click',printLabels);
@@ -1434,10 +1824,10 @@ function wire(){
 
 /* ================= إقلاع ================= */
 (async function boot(){
-  loadPrefs(); applyTheme(); wire();
+  loadPrefs(); applyTheme(); wire(); selLoad();
   const m=location.hash.replace('#','');
   if(['stock','reorder','labels','system'].includes(m)) state.tab=m;
-  renderChips(); renderStock(); renderReorder(); renderLabel(); renderSystem();
+  renderChips(); renderStock(); renderReorder(); renderLabels(); renderSystem(); selBar();
   go(state.tab);
   await Promise.all([loadData(),loadDict()]);
   go(state.tab);
